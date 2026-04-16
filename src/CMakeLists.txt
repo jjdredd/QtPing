@@ -12,8 +12,8 @@ if(CMAKE_VERSION VERSION_LESS "3.7.0")
 endif()
 
 
-find_package(Boost 1.36.0 REQUIRED COMPONENTS program_options system REQUIRED)
-find_package(Qt5 5.15 REQUIRED COMPONENTS Widgets Core Gui Charts REQUIRED)
+find_package(Boost REQUIRED COMPONENTS program_options REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Core Gui Charts REQUIRED)
 
 
 # set CFLAGS etc
@@ -40,5 +40,5 @@ target_link_libraries(main.elf
   PUBLIC core
   PUBLIC ui
   PUBLIC ${Boost_LIBRARIES}
-  PUBLIC Qt5::Widgets PUBLIC Qt5::Core)
+  PUBLIC Qt6::Widgets PUBLIC Qt6::Core)
 

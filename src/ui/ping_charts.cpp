@@ -32,11 +32,19 @@ void PingLineChart::pointsMaxMin(const QVector<QPointF> &points) {
 					    return left.x() < right.x();
 				    });
 
+	if (it_xmax == points.end()) {
+		return;
+	}
+
+
 	auto it_ymax = std::max_element(points.begin(), points.end(),
 					[] (const QPointF &left, const QPointF &right)
 					-> bool {
 						return left.y() < right.y();
 					});
+	if (it_ymax == points.end()) {
+		return;
+	}
 
 	m_xmax = std::max((float) it_xmax->x(), (float) m_npoints + 1);
 	m_ymax = it_ymax->y();
